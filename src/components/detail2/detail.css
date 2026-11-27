@@ -1,0 +1,24 @@
+@keyframes dot-fall {
+  0% { top: 0%; opacity: 0; }
+  8%, 92% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(320%); }
+}
+@keyframes stamp {
+  0% { transform: scale(2) rotate(-12deg); opacity: 0; }
+  60% { transform: scale(0.92) rotate(-6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+}
+.contour-spin { animation: spin-slow 120s linear infinite; }
+.stripe-hatch {
+  background-image: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 8px);
+}
+.mock-window {
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--hair), 0 40px 80px -40px rgba(0, 0, 0, 0.45);
+}

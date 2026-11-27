@@ -74,3 +74,18 @@ export const optimizations: Optimization[] = [
     tone: "primary",
   },
 ];
+
+/**
+ * One concrete proof point per capability, drawn only from work already
+ * described elsewhere on the site. Index-aligned with `whatIDoStatements`.
+ */
+export const whatIDoProof: string[] = [
+  "Zero-downtime migration of ~10,000 live users",
+  "M2P banking APIs · card lifecycle · VISA / RuPay",
+  "A 4-agent GPT-4 Vision form-intelligence pipeline",
+  "~45% average log-payload reduction, measured first",
+  "30% API latency reduction on high-traffic endpoints",
+  "MTTD → near-zero with automated voice escalation",
+  "Configuration-driven journeys · 40% faster launches",
+  "Live BI dashboards that retired manual reporting",
+];

@@ -1,64 +1,50 @@
-import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
-import { Hero } from "@/components/sections/Hero";
-import { WhatIDo } from "@/components/sections/WhatIDo";
-import { EngineeringJourney } from "@/components/sections/EngineeringJourney";
-import { SpenseIntro } from "@/components/sections/SpenseIntro";
-import { ProductionImpact } from "@/components/sections/ProductionImpact";
-import { SystemsOptimize } from "@/components/sections/SystemsOptimize";
-import { SystemEvolution } from "@/components/sections/SystemEvolution";
-import { Nokia } from "@/components/sections/Nokia";
-import { ProjectsShowcase } from "@/components/sections/ProjectsShowcase";
-import { TechStack } from "@/components/sections/TechStack";
-import { DSA } from "@/components/sections/DSA";
-import { Philosophy } from "@/components/sections/Philosophy";
-import { About } from "@/components/sections/About";
-import { MacroPhotography } from "@/components/sections/MacroPhotography";
-import { Treks } from "@/components/sections/Treks";
-import { Contact } from "@/components/sections/Contact";
-import { Footer } from "@/components/layout/Footer";
-import { ProgressRail } from "@/components/layout/ProgressRail";
+import { Loader } from "@/components/chrome/Loader";
+import { Altimeter } from "@/components/chrome/Altimeter";
+import { Footer } from "@/components/chrome/Footer";
+import { Hero } from "@/components/home/Hero";
+import { Thesis } from "@/components/home/Thesis";
+import { Optimize } from "@/components/home/Optimize";
+import { Trail } from "@/components/home/Trail";
+import { Production } from "@/components/home/Production";
+import { Impact } from "@/components/home/Impact";
+import { Evolution } from "@/components/home/Evolution";
+import { Projects } from "@/components/home/Projects";
+import { Craft } from "@/components/home/Craft";
+import { Problems } from "@/components/home/Problems";
+import { Principles } from "@/components/home/Principles";
+import { About } from "@/components/home/About";
+import { Macro } from "@/components/home/Macro";
+import { Treks } from "@/components/home/Treks";
+import { Contact } from "@/components/home/Contact";
 
+/**
+ * The homepage is an ascent. Fifteen "camps", each on its own colour of
+ * the expedition palette, stacked as overlapping sheets — base camp (hero) to
+ * the summit (contact).
+ */
 export default function Home() {
   return (
-    <SmoothScrollProvider>
-      <ProgressRail />
+    <>
+      <Loader />
+      <Altimeter />
       <main id="main">
-        {/* Level 1 & 2 — who I am + headline achievements (in the hero) */}
         <Hero />
-
-        {/* Level 3 — how I engineer */}
-        <WhatIDo />
-        <EngineeringJourney />
-
-        {/* Level 4 — Spense production systems. The index grid links out to a
-            dedicated case-study page per system, keeping the homepage tight. */}
-        <SpenseIntro />
-
-        {/* Synthesis — the production numbers at a glance */}
-        <ProductionImpact />
-
-        {/* The optimization thesis, then the cinematic philosophy */}
-        <SystemsOptimize />
-        <SystemEvolution />
-
-        {/* Supporting story */}
-        <Nokia />
-
-        {/* Projects — compact previews that open full project pages */}
-        <ProjectsShowcase />
-
-        <TechStack />
-        <DSA />
-        <Philosophy />
+        <Thesis />
+        <Optimize />
+        <Trail />
+        <Production />
+        <Impact />
+        <Evolution />
+        <Projects />
+        <Craft />
+        <Problems />
+        <Principles />
         <About />
-
-        {/* Beyond the code — personal passions */}
-        <MacroPhotography />
+        <Macro />
         <Treks />
-
         <Contact />
       </main>
       <Footer />
-    </SmoothScrollProvider>
+    </>
   );
 }

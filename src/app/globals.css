@@ -1,76 +1,144 @@
 @import "tailwindcss";
 
 /*
-  PARICHAY — Design System
-  Premium Fintech Infrastructure × AI Laboratory × Cinematic Engineering
-  Dark midnight, blue primary, teal for flow/success states.
+  PARICHAY v2 — "An expedition log"
+  ------------------------------------------------------------------
+  Parichay (परिचय) = introduction. The site is a field guide / ascent:
+  warm paper, ink, and a palette lifted from Charan's own photographs —
+  robber-fly orange, golden-hour yellow, Western-Ghats forest green.
+
+  Sections declare a [data-theme]; everything inside reads --bg / --fg /
+  --mute / --hair / --accent, so any component works on any surface.
 */
 
 @theme {
-  /* Surfaces */
-  --color-bg: #080b12;
-  --color-surface: #0d111a;
-  --color-elevated: #121824;
+  --color-paper: #f4eedf;
+  --color-bone: #fbf8f0;
+  --color-sand: #ebe2cb;
+  --color-ink: #121a12;
+  --color-forest: #123021;
+  --color-forest-2: #1b4a33;
+  --color-moss: #6a9a3f;
+  --color-sun: #f6b93b;
+  --color-ember: #ef4a1e;
+  --color-haze: #8fb0d1;
+  --color-dusk: #20366a;
 
-  /* Text */
-  --color-ink: #f5f7fa;
-  --color-muted: #8b95a7;
-  --color-faint: #5a6478;
+  --font-display: var(--font-bricolage), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-instrument), "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+  --font-deva: var(--font-tiro), "Kohinoor Devanagari", serif;
 
-  /* Accents */
-  --color-primary: #4f8cff;
-  --color-primary-soft: #7aa8ff;
-  --color-primary-dim: #2f5bb0;
-  --color-teal: #20c9b0;
-  --color-teal-soft: #55e0cc;
-
-  /* Signal colors (used sparingly) */
-  --color-warn: #f5a623;
-  --color-danger: #ff6b6b;
-
-  /* Borders — subtle white/blue transparency */
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-line-strong: rgba(122, 168, 255, 0.22);
-
-  /* Typography */
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", monospace;
-
-  /* Motion */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
+/* ---------- Surface themes ---------- */
+:root,
+[data-theme="paper"] {
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --accent: var(--color-ember);
+  --accent-ink: #fff;
+  --soft: var(--color-sand);
+}
+[data-theme="bone"] {
+  --bg: var(--color-bone);
+  --fg: var(--color-ink);
+  --accent: var(--color-ember);
+  --accent-ink: #fff;
+  --soft: var(--color-sand);
+}
+[data-theme="sand"] {
+  --bg: var(--color-sand);
+  --fg: var(--color-ink);
+  --accent: var(--color-ember);
+  --accent-ink: #fff;
+  --soft: var(--color-paper);
+}
+[data-theme="ink"] {
+  --bg: var(--color-ink);
+  --fg: var(--color-paper);
+  --accent: var(--color-sun);
+  --accent-ink: var(--color-ink);
+  --soft: #1c261c;
+}
+[data-theme="forest"] {
+  --bg: var(--color-forest);
+  --fg: var(--color-paper);
+  --accent: var(--color-sun);
+  --accent-ink: var(--color-ink);
+  --soft: var(--color-forest-2);
+}
+[data-theme="ember"] {
+  --bg: var(--color-ember);
+  --fg: var(--color-ink);
+  --accent: var(--color-paper);
+  --accent-ink: var(--color-ink);
+  --soft: #d93d14;
+}
+[data-theme="sun"] {
+  --bg: var(--color-sun);
+  --fg: var(--color-ink);
+  --accent: var(--color-ember);
+  --accent-ink: #fff;
+  --soft: #f9c85f;
+}
+
+[data-theme="haze"] {
+  --bg: var(--color-haze);
+  --fg: var(--color-ink);
+  --accent: var(--color-ink);
+  --accent-ink: var(--color-paper);
+  --soft: #a6c0dc;
+}
+[data-theme="moss"] {
+  --bg: var(--color-moss);
+  --fg: var(--color-ink);
+  --accent: var(--color-paper);
+  --accent-ink: var(--color-ink);
+  --soft: #7aae4b;
+}
+
+[data-theme] {
+  --mute: color-mix(in oklab, var(--fg) 64%, transparent);
+  --faint: color-mix(in oklab, var(--fg) 38%, transparent);
+  --hair: color-mix(in oklab, var(--fg) 16%, transparent);
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/* Utilities that read the active surface */
+@utility text-fg { color: var(--fg); }
+@utility text-mute { color: var(--mute); }
+@utility text-faint { color: var(--faint); }
+@utility text-accent { color: var(--accent); }
+@utility bg-base { background-color: var(--bg); }
+@utility bg-fg { background-color: var(--fg); color: var(--bg); }
+@utility bg-soft { background-color: var(--soft); }
+@utility bg-accent { background-color: var(--accent); color: var(--accent-ink); }
+@utility border-hair { border-color: var(--hair); }
+
+/* ---------- Base ---------- */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
-
 * {
-  border-color: var(--color-line);
+  border-color: var(--hair);
 }
-
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: auto; /* Lenis handles smooth scroll; avoid double-smoothing */
   text-rendering: optimizeLegibility;
+  background: var(--color-paper);
 }
-
 body {
-  background-color: var(--color-bg);
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  background: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-  /* Subtle vertical vignette so the midnight background has depth */
-  background-image: radial-gradient(
-    120% 80% at 50% -10%,
-    rgba(79, 140, 255, 0.06) 0%,
-    rgba(8, 11, 18, 0) 55%
-  );
+  overflow-x: clip;
 }
-
-/* When Lenis is active it sets html.lenis; keep native smooth off. */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -78,186 +146,323 @@ html.lenis body {
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
-
-/* --- Selection --- */
-::selection {
-  background: rgba(79, 140, 255, 0.28);
-  color: var(--color-ink);
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
-/* --- Scrollbar (subtle, technical) --- */
+::selection {
+  background: var(--color-ember);
+  color: #fff;
+}
+
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-bg);
+  background: var(--color-paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(122, 168, 255, 0.18);
-  border-radius: 999px;
-  border: 2px solid var(--color-bg);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(122, 168, 255, 0.32);
+  background: var(--color-ink);
+  border-radius: 8px;
+  border: 2px solid var(--color-paper);
 }
 
-/* --- Focus visibility (accessibility) --- */
 :focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
-/* ---------- Reusable utility layers ---------- */
-@layer components {
-  /* Monospace engineering label, e.g. "01 / MIGRATION" */
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
-
-  /* Technical grid background layer */
-  .grid-bg {
-    background-image:
-      linear-gradient(to right, rgba(122, 168, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(122, 168, 255, 0.045) 1px, transparent 1px);
-    background-size: 64px 64px;
-  }
-
-  /* Hairline divider */
-  .hairline {
-    height: 1px;
-    background: linear-gradient(
-      to right,
-      transparent,
-      var(--color-line-strong),
-      transparent
-    );
-  }
-
-  /* Card surface with subtle elevation + border */
-  .surface-card {
-    background: linear-gradient(
-      180deg,
-      var(--color-elevated) 0%,
-      var(--color-surface) 100%
-    );
-    border: 1px solid var(--color-line);
-    border-radius: 16px;
-  }
-
-  /* Text gradient for accent headlines */
-  .text-gradient {
-    background: linear-gradient(
-      120deg,
-      var(--color-ink) 0%,
-      var(--color-primary-soft) 60%,
-      var(--color-teal-soft) 120%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  /* Soft glow used behind hero / key numbers */
-  .glow-primary {
-    box-shadow: 0 0 80px -20px rgba(79, 140, 255, 0.5);
-  }
+/* Custom viewfinder cursor — only when JS enables it on fine pointers */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
 }
 
-/* ---------- Section rhythm ---------- */
-.section {
-  position: relative;
-  padding-block: clamp(5rem, 12vh, 10rem);
+/* ---------- Type ---------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "wdth" 84, "opsz" 96;
+  letter-spacing: -0.03em;
+  word-spacing: 0.06em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+.display-md {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-variation-settings: "wdth" 90, "opsz" 72;
+  letter-spacing: -0.022em;
+  word-spacing: 0.04em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+.ital {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: normal;
+  letter-spacing: -0.02em;
+}
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.deva {
+  font-family: var(--font-deva);
+  letter-spacing: 0;
+}
+.lede {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 24, "wdth" 100;
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  line-height: 1.45;
+  color: var(--mute);
+  text-wrap: pretty;
 }
 
-/*
-  Visual hierarchy tiers — control how much breathing room a section commands.
-  FLAGSHIP sections get the most space (migration, DB optimization, AI);
-  SUPPORTING sections are more compact so pacing improves and the strongest
-  stories dominate.
-*/
-.section[data-tier="flagship"] {
-  padding-block: clamp(6rem, 16vh, 13rem);
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
 }
-.section[data-tier="supporting"] {
-  padding-block: clamp(3.5rem, 8vh, 6rem);
+.eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.eyebrow b {
+  color: var(--accent);
+  font-weight: 500;
 }
 
-.container-x {
+/* ---------- Layout ---------- */
+.wrap {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1360px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 3rem);
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+}
+/* keep content clear of the altimeter HUD on mid-size desktops */
+@media (min-width: 1024px) and (max-width: 1520px) {
+  html.has-hud .wrap {
+    padding-right: max(clamp(1.25rem, 4.5vw, 4rem), 7.5rem);
+  }
+}
+.sheet {
+  position: relative;
+  border-radius: clamp(1.5rem, 3.5vw, 3rem) clamp(1.5rem, 3.5vw, 3rem) 0 0;
+  margin-top: calc(-1 * clamp(1.5rem, 3.5vw, 3rem));
+  padding-top: calc(clamp(5rem, 11vh, 9rem) + clamp(1.5rem, 3.5vw, 3rem) / 2);
+  padding-bottom: clamp(5rem, 11vh, 9rem);
+}
+.pad-section {
+  padding-block: clamp(5rem, 11vh, 9rem);
+}
+.hair {
+  height: 1px;
+  background: var(--hair);
 }
 
-/* ==================================================================
-   LIVING SYSTEMS — shared ambient animation language
-   Lightweight, GPU-friendly CSS keyframes reused across sections.
-   All are paused unless their host has [data-active="true"], so
-   off-screen sections cost nothing.
-   ================================================================== */
-
-/* Gentle node breathing (opacity). */
-@keyframes viz-node-pulse {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 0.9; }
+/* Paper-grain overlay (fixed, very low opacity) */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-/* A pulse traveling along a connection (uses stroke-dashoffset). */
-@keyframes viz-dash-flow {
-  from { stroke-dashoffset: var(--viz-dash, 120); }
-  to { stroke-dashoffset: 0; }
+/* Masked line reveal helper (descender-safe) */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.08em 0.04em 0.16em;
+  margin: -0.08em -0.04em -0.16em;
 }
 
-/* A particle traveling along an offset-path (motion path). */
-@keyframes viz-travel {
-  from { offset-distance: 0%; opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  to { offset-distance: 100%; opacity: 0; }
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 999px;
+  padding: 0.95rem 1.5rem 0.95rem 1.75rem;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 92, "opsz" 18;
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.4s var(--ease-expo), color 0.3s;
+  white-space: nowrap;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--btn-hover, var(--fg));
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease-expo);
+}
+.btn:hover::before {
+  transform: translateY(0);
+}
+.btn-solid {
+  background: var(--accent);
+  color: var(--accent-ink);
+  --btn-hover: var(--fg);
+}
+.btn-solid:hover {
+  color: var(--bg);
+}
+.btn-line {
+  box-shadow: inset 0 0 0 1.5px var(--fg);
+  color: var(--fg);
+  --btn-hover: var(--fg);
+}
+.btn-line:hover {
+  color: var(--bg);
+}
+.btn .roll {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  height: 1.05em;
+  line-height: 1.05;
+}
+.btn .roll > span {
+  display: block;
+  transition: transform 0.5s var(--ease-expo);
+}
+.btn .roll > span:last-child {
+  position: absolute;
+  inset: 0;
+  transform: translateY(110%);
+}
+.btn:hover .roll > span:first-child {
+  transform: translateY(-110%);
+}
+.btn:hover .roll > span:last-child {
+  transform: translateY(0);
+}
+.btn .arrow {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, currentColor 14%, transparent);
+  transition: transform 0.5s var(--ease-expo);
+}
+.btn:hover .arrow {
+  transform: rotate(45deg);
 }
 
-/* Slow drift for ambient particles. */
-@keyframes viz-drift {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(var(--viz-dx, 6px), var(--viz-dy, -6px)); }
+/* Chips / tags */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px var(--hair);
+  color: var(--mute);
+  background: transparent;
 }
 
-/* Signal sweep for latency tracks. */
-@keyframes viz-signal {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(400%); }
+/* Underline link that draws on hover */
+.ulink {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease-expo);
+}
+.ulink:hover {
+  background-size: 100% 1.5px;
 }
 
-/* Particle falling down a pipeline (represents data/users moving through). */
-@keyframes viz-fall {
-  0% { transform: translateY(-8%); opacity: 0; }
-  12% { opacity: 1; }
-  88% { opacity: 1; }
-  100% { transform: translateY(108%); opacity: 0; }
+/* ---------- Keyframes ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.15; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes ping-ring {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes dash-flow {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes travel-x {
+  0% { transform: translateX(0); opacity: 0; }
+  10%, 90% { opacity: 1; }
+  100% { transform: translateX(var(--travel, 100%)); opacity: 0; }
+}
+@keyframes travel-y {
+  0% { transform: translateY(0); opacity: 0; }
+  10%, 90% { opacity: 1; }
+  100% { transform: translateY(var(--travel, 100%)); opacity: 0; }
+}
+@keyframes bar-breathe {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.82); }
+}
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
 }
 
-/* Inward pulse traveling toward a convergence point (contact). */
-@keyframes viz-converge-flow {
-  from { stroke-dashoffset: 0; }
-  to { stroke-dashoffset: var(--viz-dash, 40); }
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-speed, 40s) linear infinite;
 }
-
-/*
-  Animation is opt-in per host: elements using these keyframes start paused and
-  only run while their container is marked active (in view). This guarantees no
-  off-screen animation loops run simultaneously.
-*/
-[data-viz] {
+.marquee-host:hover .marquee {
   animation-play-state: paused;
 }
-[data-active="true"] [data-viz] {
-  animation-play-state: running;
+
+/* Pause ambient loops that live off-screen */
+[data-paused="true"] * {
+  animation-play-state: paused !important;
 }
 
 /* ---------- Reduced motion ---------- */
@@ -270,9 +475,7 @@ html.lenis body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  /* Freeze all Living Systems motion entirely. */
-  [data-viz] {
+  .marquee {
     animation: none !important;
-    offset-distance: 100% !important;
   }
 }

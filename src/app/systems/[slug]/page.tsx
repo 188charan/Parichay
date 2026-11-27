@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { DetailShell } from "@/components/detail/DetailShell";
+import { DetailShell } from "@/components/detail2/DetailShell";
 import { systemDetails, getSystemDetail } from "@/data/detailPages";
 
 export function generateStaticParams() {
